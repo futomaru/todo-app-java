@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:17570938684afbb18f647892639f9de5f034c43548e3cb8d86e3d8875d9aa401",
+  "claims": [
+    {
+      "id": "claim_b8c4d6e29cd24602a16a01ae94433cce",
+      "statement": "CI は main への push と main 宛ての Pull Request で実行され、./gradlew build を実行する。",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yaml",
+          "version": "repo-file-v1:sha256:7125d277dce936a26cdb8203a82e999c1a6642c01fc9313c3b2907ffd1a94710"
+        }
+      ]
+    },
+    {
+      "id": "claim_adb673eb0a084cee81a1c9214d6543c4",
+      "statement": "Java 25 を toolchain として指定し、Spotless で Google Java Format 1.35.0 による整形を行う。",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle",
+          "version": "repo-file-v1:sha256:a18c26d0e1b949f8750ec3f73a0adaf75513a745e55455cb6690259a51a7d584"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}

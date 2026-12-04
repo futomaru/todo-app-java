@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2a08753e3a2d1fcf24a6e8bdd8fb604732e802112cc757176604ef1682fd48ef",
+  "claims": [
+    {
+      "id": "claim_0a875994149d427d9a6044dbf7545859",
+      "statement": "アプリは ./gradlew bootRun で起動し、http://localhost:8080 で画面と /api/v1/todos を提供する。",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle",
+          "version": "repo-file-v1:sha256:a18c26d0e1b949f8750ec3f73a0adaf75513a745e55455cb6690259a51a7d584"
+        },
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/controller/TodoController.java",
+          "version": "repo-file-v1:sha256:58f862048255d9fed784d3836f6101b170ad11004c8fe99cf582b6b8ad1f6c56"
+        },
+        {
+          "resource": "repo://src/main/resources/application.properties",
+          "version": "repo-file-v1:sha256:28b6f9a96d9d136387b91c2b8506216bb87849b87263c9e9270e74117c5a0f7e"
+        }
+      ]
+    },
+    {
+      "id": "claim_0489a58322854ff284d37f36eaacb589",
+      "statement": "Spring Boot のバージョンは build.gradle で 4.1.0 が指定されており、README の 4.0.x 記述とは異なる。",
+      "evidence": [
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:48b837914581dc0010bac30275e2ddb51f91a6792ca24f712bbece6646db9262"
+        },
+        {
+          "resource": "repo://build.gradle",
+          "version": "repo-file-v1:sha256:a18c26d0e1b949f8750ec3f73a0adaf75513a745e55455cb6690259a51a7d584"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}

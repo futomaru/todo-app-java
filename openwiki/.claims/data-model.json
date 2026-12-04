@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cf5da4609eb9801fe0aead471fbe5bba1fab14f5537668b831f00b7c9218f01f",
+  "claims": [
+    {
+      "id": "claim_06107cba30944c25bdd3cc416c059356",
+      "statement": "todos テーブルは id を AUTO_INCREMENT の主キーとし、created_at / updated_at は DB 既定値を持たず Service 層が設定する。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/service/TodoService.java",
+          "version": "repo-file-v1:sha256:a2cc3f52591e3269004b07a864c021bfeca3d98711f6a02268910ce2b86bd58d"
+        },
+        {
+          "resource": "repo://src/main/resources/schema.sql",
+          "version": "repo-file-v1:sha256:fb93fdf3fcd380a850bbe121cda0197c98fe9c8b887dfed951633a3d6e273480"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0951e93dfe843aa88a5751a9761ca9f",
+      "statement": "TodoMapper.insert は @Options(useGeneratedKeys = true) で採番された id を Todo に書き戻す。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/mapper/TodoMapper.java",
+          "version": "repo-file-v1:sha256:17442396981e0c0db9d571d91a2714fde72bdb766b561aa90ce2ed0cc9e4ec29"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}
