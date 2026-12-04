@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:87ceac82643b479e2264eccb903c0ccb2d717809e0b3c9f0e89eb708963c4d51",
+  "claims": [
+    {
+      "id": "claim_1e3f8db28e0747e7987bef8e66a44de5",
+      "statement": "app.js は alpine:init イベントで todoApp コンポーネントを登録し、一覧の更新は操作のたびに GET をやり直して行う。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/static/app.js",
+          "version": "repo-file-v1:sha256:8d3547a88ca9960ce3b7d3b2bd1615e60277cd67bee5910026bcf1e6c4b963cf"
+        },
+        {
+          "resource": "repo://src/main/resources/static/index.html",
+          "version": "repo-file-v1:sha256:22d5b1f8a7e65696a831767b635a67e5ccbf93af2baa4b3db330f954f9bdb65b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}

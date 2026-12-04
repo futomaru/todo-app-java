@@ -1,0 +1,55 @@
+# openwiki/ の Wiki をグラフビューアとして GitHub Pages に公開するワークフロー
+name: OpenWiki Pages
+
+# main の openwiki/ が変わったとき、または手動で実行
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'openwiki/**'
+  workflow_dispatch:
+
+# Pages へのデプロイに必要な権限だけを付与する
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# デプロイが重ならないようにする（実行中のデプロイは中断しない）
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # 静的サイトの書き出しだけなので LLM の API キーは不要
+      - name: Export OpenWiki visualizer
+        run: |
+          npm install --global openwiki@0.9.0
+          openwiki visualize openwiki --export _site
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ab9b882f8bcbd4851f588ba1ac8ab578cac10b81903e68442bbca6c2ae674b7",
+  "claims": [
+    {
+      "id": "claim_cf09f4bd1c6548e5814c55fb40bb93ee",
+      "statement": "TodoappApplicationTests は test プロファイルで実サーバー（RANDOM_PORT）を起動し、ハッピーパスシナリオを含む。",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/io/github/futomaru/todoapp/TodoappApplicationTests.java",
+          "version": "repo-file-v1:sha256:014d93892124b624353cd15433a61f264c5ba32d031ba853d3fad71980adbd00"
+        },
+        {
+          "resource": "repo://src/test/resources/application-test.properties",
+          "version": "repo-file-v1:sha256:674cb879aa62353d37b97ddbe6bbf762e31ac2c45f9f3dddce21d1068770b0de"
+        }
+      ]
+    },
+    {
+      "id": "claim_24b4565e3a2f427aaef7f14ecf9e4920",
+      "statement": "テスト用プロファイルは DB をインメモリ H2 に切り替え、本番の data/tododb を使わない。",
+      "evidence": [
+        {
+          "resource": "repo://src/test/resources/application-test.properties",
+          "version": "repo-file-v1:sha256:674cb879aa62353d37b97ddbe6bbf762e31ac2c45f9f3dddce21d1068770b0de"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}

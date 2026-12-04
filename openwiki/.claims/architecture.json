@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:34e50aff55b739047eb66dd89b829fe01f319fcca93cd028760ab8e831d8fe80",
+  "claims": [
+    {
+      "id": "claim_4bc250fe327846aca93a5e675dda73e9",
+      "statement": "起動のたびに schema.sql が実行され（spring.sql.init.mode=always）、DB はファイル jdbc:h2:file:./data/tododb に保存される。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/resources/application.properties",
+          "version": "repo-file-v1:sha256:28b6f9a96d9d136387b91c2b8506216bb87849b87263c9e9270e74117c5a0f7e"
+        },
+        {
+          "resource": "repo://src/main/resources/schema.sql",
+          "version": "repo-file-v1:sha256:fb93fdf3fcd380a850bbe121cda0197c98fe9c8b887dfed951633a3d6e273480"
+        }
+      ]
+    },
+    {
+      "id": "claim_299052d016b74d5d8c5195cd9e0d9eb6",
+      "statement": "レイヤーは TodoController → TodoService → TodoMapper → H2 の一方向で構成され、Service が @Transactional 境界を持つ。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/controller/TodoController.java",
+          "version": "repo-file-v1:sha256:58f862048255d9fed784d3836f6101b170ad11004c8fe99cf582b6b8ad1f6c56"
+        },
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/mapper/TodoMapper.java",
+          "version": "repo-file-v1:sha256:17442396981e0c0db9d571d91a2714fde72bdb766b561aa90ce2ed0cc9e4ec29"
+        },
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/service/TodoService.java",
+          "version": "repo-file-v1:sha256:a2cc3f52591e3269004b07a864c021bfeca3d98711f6a02268910ce2b86bd58d"
+        }
+      ]
+    },
+    {
+      "id": "claim_22fdb40b7d5f407a8a1ef7e1cde7b88d",
+      "statement": "存在しない ID への操作は TodoNotFoundException となり、GlobalExceptionHandler が 404 の ProblemDetail に変換する。",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/io/github/futomaru/todoapp/exception/GlobalExceptionHandler.java",
+          "version": "repo-file-v1:sha256:cdbb483e071882aa8ac3b11d3e269cdc9342f8e7d6d6937a358a12567f907f0d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-04T23:10:49.808Z"
+  }
+}
